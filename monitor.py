@@ -1,0 +1,350 @@
+import os
+import json
+import hashlib
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+import feedparser
+
+# --- CONFIGURATION ---
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
+NTFY_TOPIC = os.environ["NTFY_TOPIC"]
+MODEL = "gemini-3.8-flash"  # Free tier model on Google AI Studio
+MEMORY_FILE = "state.json"
+UK_TZ = ZoneInfo("Europe/London")
+
+# Deduplicated RSS feeds (named clearly so the digest shows clean source names)
+RSS_FEEDS = [
+    ("BBC News (UK)", "https://feeds.bbci.co.uk/news/uk/rss.xml"),
+    ("BBC News (World)", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC News (Science & Environment)", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+    ("BBC News (Stoke & Staffordshire)", "https://feeds.bbci.co.uk/news/england/stoke_and_staffordshire/rss.xml"),
+    ("BBC News (Manchester)", "https://feeds.bbci.co.uk/news/england/manchester/rss.xml"),
+    ("Sky News (UK)", "https://feeds.skynews.com/feeds/rss/uk.xml"),
+    ("Sky News (World)", "https://feeds.skynews.com/feeds/rss/world.xml"),
+    ("Sky News (Tech)", "https://feeds.skynews.com/feeds/rss/technology.xml"),
+    ("Reuters (UK)", "https://news.google.com/rss/search?q=site:reuters.com+when:1h&hl=en-GB&gl=GB&ceid=GB:en"),
+    ("GOV.UK", "https://www.gov.uk/search/guidance-and-regulation.atom"),
+    ("UK Met Office", "https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK"),
+    ("Environment Agency (England)", "https://environment.data.gov.uk/flood-widgets/rss-feeds/england.xml"),
+    ("WHO News", "https://www.who.int/rss-feeds/news-english.xml"),
+    ("USGS Earthquakes", "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.atom"),
+]
+
+# Your exact 44 scenarios and priority ratings (1=Lowest, 5=Highest/Urgent)
+SCENARIOS = """
+- Hostile nuclear launch or missile strike against the UK: 5
+- Major national power outage (total UK grid collapse / Black Start event): 5
+- Cyber-attack on UK electricity or energy infrastructure: 5
+- Cyber-attack on UK water infrastructure: 5
+- Tactical or strategic nuclear detonation in Europe (fallout/geopolitical escalation): 4
+- Accidental or malicious release of radiation from a UK nuclear facility or transport: 4
+- Radiation release from an overseas nuclear incident (e.g., Europe) affecting UK air/food: 4
+- Conventional military attack or airstrike on UK mainland or NATO territory: 4
+- Chemical, Biological, Radiological, or Nuclear (CBRN) terrorist attack: 4
+- Biological agent dispersal (targeted or wide-area urban release): 4
+- Major terrorist attack in a crowded public venue (explosive or marauding attack): 4
+- Aircraft attack or major commercial aviation crash in a populated area: 4
+- Regional failure of the electricity network (e.g., Midlands/Staffordshire/Cheshire/Manchester grid failure): 4
+- Water infrastructure failure or widespread loss of drinking water supply: 4
+- Contamination of local drinking water supplies: 4
+- Simultaneous loss of all fixed and mobile telecommunications: 4
+- Severe space weather (solar flare / geomagnetic storm / EMP knocking out grid & satellites): 4
+- Panic/run on banks, severe currency collapse, or sudden hyperinflation: 4
+- Global or national digital resilience failure (major IT/cloud outage halting critical services): 3
+- Technological failure or cyber-attack on a systemically important UK retail bank or payment system: 3
+- Local/regional epidemic or high-consequence infectious disease outbreak (e.g., Ebola, Marburg, MERS): 3
+- Severe food supply chain collapse or empty supermarket shelves (logistics/port failure): 3
+- Critical shortage of essential medicines or NHS medical supply collapse: 3
+- Severe windstorm / gale / tornado causing widespread structural and power damage: 3
+- Major wildfire (e.g., Cannock Chase, Peak District moorland fires spreading near communities): 3
+- Significant earthquake (rare in UK, or structural collapse from minor tremor/mining subsidence): 3
+- Breakdown of law and order / significant disruption to the criminal justice system: 3
+- Major strike action halting emergency services, energy, fuel, or food distribution: 3
+- Disruption or accidental damage to the National Gas Transmission Network: 2
+- Severe disruption to UK oil, gas, or petrol/diesel fuel supplies (e.g., Middle East conflict or blockades): 2
+- Cyber-attack or physical disruption to UK subsea cables or internet/data infrastructure: 2
+- Severe river flooding (e.g., River Trent, River Sow, local Staffordshire/Cheshire/Manchester catchments): 2
+- Severe surface water / flash flooding in urban areas (e.g., Stoke-on-Trent, Cheshire, Manchester): 2
+- Reservoir dam breach or failure upstream of populated areas: 2
+- Severe winter weather (heavy snow, freezing rain, ice storms, prolonged sub-zero cold): 2
+- Major toxic chemical release (e.g., COMAH sites, warehouses): 2
+- Hazardous materials spill on road or rail routes through Staffordshire, Cheshire, or Manchester: 2
+- Widespread civil unrest, rioting, or prolonged public disorder: 2
+- New human pandemic (e.g., novel flu, respiratory virus with high mortality): 1
+- Major outbreak of animal disease impacting UK food supply (Foot and Mouth, Avian Influenza, African Swine Fever): 1
+- Major outbreak of plant pests or blight destroying crops (e.g., Xylella fastidiosa): 1
+- Extreme heatwave or prolonged drought (affecting health, water, and wildfires): 1
+- Hostile state interference in UK democratic processes or severe disinformation campaigns: 1
+- Insolvency of a critical IT or logistics supplier running government/emergency systems: 1
+"""
+
+
+def load_state():
+    if os.path.exists(MEMORY_FILE):
+        with open(MEMORY_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {
+        "seen_ids": [],
+        "incidents": {},          # incident_key -> dict
+        "last_digest_date": "",   # YYYY-MM-DD in UK time
+    }
+
+
+def save_state(state):
+    # Prune incidents older than 48 hours to keep state.json tiny
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
+    state["incidents"] = {
+        k: v for k, v in state["incidents"].items() if v.get("last_updated", "") > cutoff
+    }
+    state["seen_ids"] = state["seen_ids"][-1000:]
+    with open(MEMORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2)
+
+
+def call_gemini(articles, active_incidents):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    active_summary = [
+        {"incident_key": k, "priority": v["priority"], "title": v["title"]}
+        for k, v in active_incidents.items()
+    ]
+    prompt = f"""
+You are a crisis-monitoring analyst for someone living in Staffordshire and working in Cheshire and Manchester (UK).
+Evaluate the NEW ARTICLES below against this exact scenario/priority table:
+{SCENARIOS}
+
+Active incidents currently tracked (reuse the EXACT `incident_key` if a new article refers to the same real-world event):
+{json.dumps(active_summary, indent=2)}
+
+NEW ARTICLES:
+{json.dumps(articles, indent=2)}
+
+Rules:
+1. Ignore routine news, politics, opinion pieces, sensationalism, or events unrelated to the table above or outside UK / Staffordshire / Cheshire / Manchester impact (global events only qualify if they match a scenario with UK/global impact, e.g., nuclear war, pandemic, fuel blockade, solar storm).
+2. Only include an item if it represents a CREDIBLE, real-world occurrence or official warning matching one of the scenarios.
+3. Return a JSON array of objects (empty array [] if nothing matches). Each object must have:
+   - "incident_key": short lowercase slug (e.g. "uk_grid_collapse", "river_trent_flooding"). Reuse an existing key if it's the same event.
+   - "priority": integer 1-5 matching the exact priority in the table above.
+   - "source_name": exact source name string from the article.
+   - "title": concise alert headline (max 65 chars).
+   - "summary": 1-2 clear sentences stating what happened and current impact.
+   - "url": article link.
+"""
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        return json.loads(text)
+
+
+def send_ntfy(title, body, priority=3, tags="warning", click_url=None, markdown=True):
+    url = f"https://ntfy.sh/{NTFY_TOPIC}"
+    headers = {
+        "Title": title,
+        "Priority": str(priority),
+        "Tags": tags,
+    }
+    if markdown:
+        headers["Markdown"] = "yes"
+    if click_url:
+        headers["Click"] = click_url
+
+    req = urllib.request.Request(
+        url,
+        data=body.encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    urllib.request.urlopen(req, timeout=15)
+
+
+def maybe_send_daily_digest(state):
+    now_uk = datetime.now(UK_TZ)
+    today_str = now_uk.strftime("%Y-%m-%d")
+
+    # Send once per day at or after 18:00 UK time
+    if now_uk.hour < 18 or state.get("last_digest_date") == today_str:
+        return
+
+    # Collect Priority 1 & 2 incidents confirmed by >= 3 independent sources not yet digested
+    eligible = [
+        (k, v)
+        for k, v in state["incidents"].items()
+        if v["priority"] in (1, 2)
+        and len(v["sources"]) >= 3
+        and not v.get("digested", False)
+    ]
+
+    if eligible:
+        # Sort by highest priority first (P2 before P1), then by number of confirming sources
+        eligible.sort(key=lambda item: (item[1]["priority"], len(item[1]["sources"])), reverse=True)
+        top_5 = eligible[:5]
+        rest = eligible[5:]
+
+        lines = ["### Top 5 Things to Know", ""]
+        for idx, (_, inc) in enumerate(top_5, 1):
+            sources_str = ", ".join(inc["sources"])
+            lines.append(f"{idx}. **{inc['title']} (P{inc['priority']})**")
+            lines.append(f"   {inc['summary']}")
+            lines.append(f"   *Confirmed by:* {sources_str}")
+            lines.append("")
+
+        if rest:
+            lines.append(f"### Other Confirmed Items ({len(rest)})")
+            lines.append("")
+            for _, inc in rest:
+                lines.append(f"* {inc['title']} *(P{inc['priority']})*")
+
+        title = f"Daily Digest {now_uk.strftime('%-d %b %Y')}"
+        body = "\n".join(lines)
+        send_ntfy(title=title, body=body, priority=3, tags="newspaper", markdown=True)
+        print(f"Sent {title} with {len(eligible)} confirmed items.")
+
+        for _, inc in eligible:
+            inc["digested"] = True
+
+    state["last_digest_date"] = today_str
+
+
+def main():
+    state = load_state()
+    seen = set(state["seen_ids"])
+    new_articles = []
+
+    for source_name, feed_url in RSS_FEEDS:
+        try:
+            feed = feedparser.parse(feed_url)
+            for entry in feed.entries[:10]:
+                uid = hashlib.md5((entry.get("id") or entry.get("link", "")).encode("utf-8")).hexdigest()
+                if uid in seen:
+                    continue
+                seen.add(uid)
+                state["seen_ids"].append(uid)
+                new_articles.append({
+                    "source_name": source_name,
+                    "title": entry.get("title", ""),
+                    "summary": entry.get("summary", "")[:400],
+                    "url": entry.get("link", ""),
+                })
+        except Exception as e:
+            print(f"Error reading {source_name}: {e}")
+
+    if new_articles:
+        try:
+            matches = call_gemini(new_articles, state["incidents"])
+        except Exception as e:
+            print(f"Gemini API error: {e}")
+            matches = []
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+
+        for m in matches:
+            key = m["incident_key"]
+            prio = int(m["priority"])
+            src = m["source_name"]
+
+            if key not in state["incidents"]:
+                state["incidents"][key] = {
+                    "priority": prio,
+                    "title": m["title"],
+                    "summary": m["summary"],
+                    "url": m["url"],
+                    "sources": [],
+                    "sent_count": 0,
+                    "digested": False,
+                    "last_updated": now_iso,
+                }
+
+            inc = state["incidents"][key]
+            inc["last_updated"] = now_iso
+            # Keep highest priority if re-evaluated
+            if prio > inc["priority"]:
+                inc["priority"] = prio
+
+            # Add independent source (deduplicated)
+            if src not in inc["sources"]:
+                inc["sources"].append(src)
+
+            src_count = len(inc["sources"])
+            sent = inc["sent_count"]
+
+            # --- YOUR EXACT NOTIFICATION & CAP RULES ---
+            if inc["priority"] == 5:
+                # 1st alert on 1 source, 2nd alert on 2nd source, max 2 alerts
+                if sent == 0 and src_count >= 1:
+                    send_ntfy(
+                        title=f"[URGENT P5] {inc['title']}",
+                        body=f"{inc['summary']}\n\n*Source:* {src}\n{inc['url']}",
+                        priority=5,
+                        tags="rotating_light,warning",
+                        click_url=inc["url"],
+                    )
+                    inc["sent_count"] = 1
+                    print(f"Sent P5 (1/2): {inc['title']}")
+                elif sent == 1 and src_count >= 2:
+                    send_ntfy(
+                        title=f"[CONFIRMED P5] {inc['title']}",
+                        body=f"Confirmed by a 2nd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
+                        priority=5,
+                        tags="rotating_light,white_check_mark",
+                        click_url=inc["url"],
+                    )
+                    inc["sent_count"] = 2
+                    print(f"Sent P5 (2/2): {inc['title']}")
+
+            elif inc["priority"] == 4:
+                # 1st alert on 2 sources, 2nd alert on 3rd source, max 2 alerts
+                if sent == 0 and src_count >= 2:
+                    send_ntfy(
+                        title=f"[HIGH P4] {inc['title']}",
+                        body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
+                        priority=4,
+                        tags="warning",
+                        click_url=inc["url"],
+                    )
+                    inc["sent_count"] = 1
+                    print(f"Sent P4 (1/2): {inc['title']}")
+                elif sent == 1 and src_count >= 3:
+                    send_ntfy(
+                        title=f"[CONFIRMED P4] {inc['title']}",
+                        body=f"Confirmed by a 3rd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
+                        priority=4,
+                        tags="warning,white_check_mark",
+                        click_url=inc["url"],
+                    )
+                    inc["sent_count"] = 2
+                    print(f"Sent P4 (2/2): {inc['title']}")
+
+            elif inc["priority"] == 3:
+                # 1 alert only on 3 sources
+                if sent == 0 and src_count >= 3:
+                    send_ntfy(
+                        title=f"[P3] {inc['title']}",
+                        body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
+                        priority=3,
+                        tags="bell",
+                        click_url=inc["url"],
+                    )
+                    inc["sent_count"] = 1
+                    print(f"Sent P3 (1/1): {inc['title']}")
+
+            # Priorities 1 & 2 are handled at 18:00 UK time by maybe_send_daily_digest()
+
+    maybe_send_daily_digest(state)
+    save_state(state)
+
+
+if __name__ == "__main__":
+    main()
