@@ -11,7 +11,7 @@ import feedparser
 # --- CONFIGURATION ---
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 NTFY_TOPIC = os.environ["NTFY_TOPIC"]
-# Tries these free-tier models in order if one returns HTTP 503 or 429
+# Tries these free-tier models in order if one returns HTTP 503, 429, or times out
 MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"]
 MEMORY_FILE = "state.json"
 UK_TZ = ZoneInfo("Europe/London")
@@ -95,7 +95,6 @@ def load_state():
 
 
 def save_state(state):
-    # Prune incidents older than 48 hours to keep state.json tiny
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
     state["incidents"] = {
         k: v for k, v in state["incidents"].items() if v.get("last_updated", "") > cutoff
@@ -151,7 +150,7 @@ Rules:
                     },
                     method="POST",
                 )
-                with urllib.request.urlopen(req, timeout=30) as resp:
+                with urllib.request.urlopen(req, timeout=90) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                     text = data["candidates"][0]["content"]["parts"][0]["text"]
                     print(f"Successfully analyzed with model: {model_name}")
@@ -162,7 +161,10 @@ Rules:
                     time.sleep(3 * (attempt + 1))
                 else:
                     raise
-    raise RuntimeError("All Gemini models returned 503/429.")
+            except (TimeoutError, urllib.error.URLError) as e:
+                print(f"{model_name} timed out or network error (attempt {attempt + 1}): {e}")
+                time.sleep(3 * (attempt + 1))
+    raise RuntimeError("All Gemini models failed or timed out.")
 
 
 def send_ntfy(title, body, priority=3, tags="warning", click_url=None, markdown=True):
@@ -190,11 +192,9 @@ def maybe_send_daily_digest(state):
     now_uk = datetime.now(UK_TZ)
     today_str = now_uk.strftime("%Y-%m-%d")
 
-    # Send once per day at or after 18:00 UK time
     if now_uk.hour < 18 or state.get("last_digest_date") == today_str:
         return
 
-    # Collect Priority 1 & 2 incidents confirmed by >= 3 independent sources not yet digested
     eligible = [
         (k, v)
         for k, v in state["incidents"].items()
@@ -204,7 +204,6 @@ def maybe_send_daily_digest(state):
     ]
 
     if eligible:
-        # Sort by highest priority first (P2 before P1), then by number of confirming sources
         eligible.sort(key=lambda item: (item[1]["priority"], len(item[1]["sources"])), reverse=True)
         top_5 = eligible[:5]
         rest = eligible[5:]
@@ -240,6 +239,7 @@ def main():
     state = load_state()
     seen = set(state["seen_ids"])
     new_articles = []
+    pending_uids = []
 
     print(f"--- Run started at {datetime.now(UK_TZ).strftime('%Y-%m-%d %H:%M:%S %Z')} ---")
 
@@ -252,7 +252,7 @@ def main():
                 if uid in seen:
                     continue
                 seen.add(uid)
-                state["seen_ids"].append(uid)
+                pending_uids.append(uid)
                 new_articles.append({
                     "source_name": source_name,
                     "title": entry.get("title", ""),
@@ -272,111 +272,106 @@ def main():
     else:
         try:
             matches = call_gemini(new_articles, state["incidents"])
+            # Only mark articles as seen AFTER Gemini succeeds
+            state["seen_ids"].extend(pending_uids)
         except Exception as e:
             print(f"Gemini API error: {e}")
-            matches = []
+            print("Leaving articles unmarked so they will be retried on the next run.")
+            matches = None
 
-        if not matches:
-            print(f"Gemini checked {len(new_articles)} articles and found 0 matching scenarios (all ignored).")
-        else:
-            print(f"Gemini matched {len(matches)} item(s):")
+        if matches is not None:
+            if not matches:
+                print(f"Gemini checked {len(new_articles)} articles and found 0 matching scenarios (all ignored).")
+            else:
+                print(f"Gemini matched {len(matches)} item(s):")
 
-        now_iso = datetime.now(timezone.utc).isoformat()
+            now_iso = datetime.now(timezone.utc).isoformat()
 
-        for m in matches:
-            key = m["incident_key"]
-            prio = int(m["priority"])
-            src = m["source_name"]
+            for m in matches:
+                key = m["incident_key"]
+                prio = int(m["priority"])
+                src = m["source_name"]
 
-            if key not in state["incidents"]:
-                state["incidents"][key] = {
-                    "priority": prio,
-                    "title": m["title"],
-                    "summary": m["summary"],
-                    "url": m["url"],
-                    "sources": [],
-                    "sent_count": 0,
-                    "digested": False,
-                    "last_updated": now_iso,
-                }
+                if key not in state["incidents"]:
+                    state["incidents"][key] = {
+                        "priority": prio,
+                        "title": m["title"],
+                        "summary": m["summary"],
+                        "url": m["url"],
+                        "sources": [],
+                        "sent_count": 0,
+                        "digested": False,
+                        "last_updated": now_iso,
+                    }
 
-            inc = state["incidents"][key]
-            inc["last_updated"] = now_iso
-            # Keep highest priority if re-evaluated
-            if prio > inc["priority"]:
-                inc["priority"] = prio
+                inc = state["incidents"][key]
+                inc["last_updated"] = now_iso
+                if prio > inc["priority"]:
+                    inc["priority"] = prio
 
-            # Add independent source (deduplicated)
-            if src not in inc["sources"]:
-                inc["sources"].append(src)
+                if src not in inc["sources"]:
+                    inc["sources"].append(src)
 
-            src_count = len(inc["sources"])
-            sent = inc["sent_count"]
+                src_count = len(inc["sources"])
+                sent = inc["sent_count"]
 
-            # Log every match and its current confirmation status
-            print(f"  -> [P{inc['priority']}] {inc['title']} | key={key} | sources={src_count} ({', '.join(inc['sources'])}) | alerts_sent={sent}")
+                print(f"  -> [P{inc['priority']}] {inc['title']} | key={key} | sources={src_count} ({', '.join(inc['sources'])}) | alerts_sent={sent}")
 
-            # --- YOUR EXACT NOTIFICATION & CAP RULES ---
-            if inc["priority"] == 5:
-                # 1st alert on 1 source, 2nd alert on 2nd source, max 2 alerts
-                if sent == 0 and src_count >= 1:
-                    send_ntfy(
-                        title=f"[URGENT P5] {inc['title']}",
-                        body=f"{inc['summary']}\n\n*Source:* {src}\n{inc['url']}",
-                        priority=5,
-                        tags="rotating_light,warning",
-                        click_url=inc["url"],
-                    )
-                    inc["sent_count"] = 1
-                    print(f"     SENT P5 (1/2): {inc['title']}")
-                elif sent == 1 and src_count >= 2:
-                    send_ntfy(
-                        title=f"[CONFIRMED P5] {inc['title']}",
-                        body=f"Confirmed by a 2nd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
-                        priority=5,
-                        tags="rotating_light,white_check_mark",
-                        click_url=inc["url"],
-                    )
-                    inc["sent_count"] = 2
-                    print(f"     SENT P5 (2/2): {inc['title']}")
+                if inc["priority"] == 5:
+                    if sent == 0 and src_count >= 1:
+                        send_ntfy(
+                            title=f"[URGENT P5] {inc['title']}",
+                            body=f"{inc['summary']}\n\n*Source:* {src}\n{inc['url']}",
+                            priority=5,
+                            tags="rotating_light,warning",
+                            click_url=inc["url"],
+                        )
+                        inc["sent_count"] = 1
+                        print(f"     SENT P5 (1/2): {inc['title']}")
+                    elif sent == 1 and src_count >= 2:
+                        send_ntfy(
+                            title=f"[CONFIRMED P5] {inc['title']}",
+                            body=f"Confirmed by a 2nd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
+                            priority=5,
+                            tags="rotating_light,white_check_mark",
+                            click_url=inc["url"],
+                        )
+                        inc["sent_count"] = 2
+                        print(f"     SENT P5 (2/2): {inc['title']}")
 
-            elif inc["priority"] == 4:
-                # 1st alert on 2 sources, 2nd alert on 3rd source, max 2 alerts
-                if sent == 0 and src_count >= 2:
-                    send_ntfy(
-                        title=f"[HIGH P4] {inc['title']}",
-                        body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
-                        priority=4,
-                        tags="warning",
-                        click_url=inc["url"],
-                    )
-                    inc["sent_count"] = 1
-                    print(f"     SENT P4 (1/2): {inc['title']}")
-                elif sent == 1 and src_count >= 3:
-                    send_ntfy(
-                        title=f"[CONFIRMED P4] {inc['title']}",
-                        body=f"Confirmed by a 3rd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
-                        priority=4,
-                        tags="warning,white_check_mark",
-                        click_url=inc["url"],
-                    )
-                    inc["sent_count"] = 2
-                    print(f"     SENT P4 (2/2): {inc['title']}")
+                elif inc["priority"] == 4:
+                    if sent == 0 and src_count >= 2:
+                        send_ntfy(
+                            title=f"[HIGH P4] {inc['title']}",
+                            body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
+                            priority=4,
+                            tags="warning",
+                            click_url=inc["url"],
+                        )
+                        inc["sent_count"] = 1
+                        print(f"     SENT P4 (1/2): {inc['title']}")
+                    elif sent == 1 and src_count >= 3:
+                        send_ntfy(
+                            title=f"[CONFIRMED P4] {inc['title']}",
+                            body=f"Confirmed by a 3rd source.\n\n{inc['summary']}\n\n*Sources:* {', '.join(inc['sources'])}\n{inc['url']}",
+                            priority=4,
+                            tags="warning,white_check_mark",
+                            click_url=inc["url"],
+                        )
+                        inc["sent_count"] = 2
+                        print(f"     SENT P4 (2/2): {inc['title']}")
 
-            elif inc["priority"] == 3:
-                # 1 alert only on 3 sources
-                if sent == 0 and src_count >= 3:
-                    send_ntfy(
-                        title=f"[P3] {inc['title']}",
-                        body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
-                        priority=3,
-                        tags="bell",
-                        click_url=inc["url"],
-                    )
-                    inc["sent_count"] = 1
-                    print(f"     SENT P3 (1/1): {inc['title']}")
-
-            # Priorities 1 & 2 are handled at 18:00 UK time by maybe_send_daily_digest()
+                elif inc["priority"] == 3:
+                    if sent == 0 and src_count >= 3:
+                        send_ntfy(
+                            title=f"[P3] {inc['title']}",
+                            body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
+                            priority=3,
+                            tags="bell",
+                            click_url=inc["url"],
+                        )
+                        inc["sent_count"] = 1
+                        print(f"     SENT P3 (1/1): {inc['title']}")
 
     maybe_send_daily_digest(state)
     save_state(state)
