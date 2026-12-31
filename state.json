@@ -293,7 +293,15 @@
     "0ab87c1c4999df04328905658f7e2d4a",
     "79e445bf131ad1870f43b8d8aac52406",
     "1d0f4b53bd0b0a88f20c0a659a78c613",
-    "42758abd7a887de31906accae4099820"
+    "42758abd7a887de31906accae4099820",
+    "9d11b6b7d5ef2e3d2d95bbc6bafccb5d",
+    "3d24010f9709fc87ed05dc720c8402a2",
+    "c405b3b8ec7e522841e9475215555aa3",
+    "3b4647367fae10cb22b86b02a1101b38",
+    "0a01a27e8705568ddd598cf7747d00b0",
+    "7739f38ba5dc5c72dd9af90cdf8e45c3",
+    "2fae428abdc7639aecde3ad1995110a1",
+    "b13350ca9521152a14a82c1cb80f3e55"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -319,6 +327,18 @@
       "sent_count": 0,
       "digested": false,
       "last_updated": "2026-12-31T05:11:19.298047+00:00"
+    },
+    "storm_eric_uk": {
+      "priority": 3,
+      "title": "Storm Eric to bring 80mph winds and snow to the UK",
+      "summary": "Weather warnings and a cold health alert are in force for England as Storm Eric approaches. The system is forecast to bring winds exceeding 80mph alongside snow on New Year's Day.",
+      "url": "https://news.sky.com/story/uk-weather-yellow-warnings-in-force-as-storm-eric-heads-to-the-uk-13628816",
+      "sources": [
+        "Sky News (UK)"
+      ],
+      "sent_count": 0,
+      "digested": false,
+      "last_updated": "2026-12-31T06:04:29.698634+00:00"
     }
   },
   "last_digest_date": "2026-12-30"
