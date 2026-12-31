@@ -272,7 +272,6 @@ def main():
     else:
         try:
             matches = call_gemini(new_articles, state["incidents"])
-            # Only mark articles as seen AFTER Gemini succeeds
             state["seen_ids"].extend(pending_uids)
         except Exception as e:
             print(f"Gemini API error: {e}")
@@ -288,16 +287,33 @@ def main():
             now_iso = datetime.now(timezone.utc).isoformat()
 
             for m in matches:
-                key = m["incident_key"]
-                prio = int(m["priority"])
-                src = m["source_name"]
+                if not isinstance(m, dict):
+                    print(f"  ! Skipping non-dict match item: {m}")
+                    continue
+
+                key = m.get("incident_key") or m.get("key")
+                prio_raw = m.get("priority")
+                src = m.get("source_name") or m.get("source") or "Unknown Source"
+                title = m.get("title") or "Alert"
+                summary = m.get("summary") or ""
+                url = m.get("url") or m.get("link") or ""
+
+                if not key or prio_raw is None:
+                    print(f"  ! Skipping incomplete match item (missing key/priority): {m}")
+                    continue
+
+                try:
+                    prio = int(prio_raw)
+                except (ValueError, TypeError):
+                    print(f"  ! Skipping match item with invalid priority '{prio_raw}': {m}")
+                    continue
 
                 if key not in state["incidents"]:
                     state["incidents"][key] = {
                         "priority": prio,
-                        "title": m["title"],
-                        "summary": m["summary"],
-                        "url": m["url"],
+                        "title": title,
+                        "summary": summary,
+                        "url": url,
                         "sources": [],
                         "sent_count": 0,
                         "digested": False,
