@@ -437,7 +437,22 @@
     "da45867b2b7c6a159947b290b7fe25f6",
     "a4ac10a41b0d4ef25e77de1ebca31178",
     "da3f805f67da3ae858166c8a99b977ac",
-    "6df7693010047f539fa3d11505ce8598"
+    "6df7693010047f539fa3d11505ce8598",
+    "b16d4f11e9804c03fa9327f2b1525951",
+    "0785d0bfafb48a4f502f62ef6eab2237",
+    "3cee5336cfbb2df5130ee065efd590ee",
+    "bddbfd61dcc2dd13bc60c41d585b5449",
+    "679addf4c3e10ad962e20b403777d5be",
+    "aeb12e8d4eaf922cb65e04bd3a678249",
+    "a8c546d59f69bb66931d83a77f10ca7c",
+    "fbbb1597222c3a041677bc9e6cd2b02f",
+    "02dad2738173e98d6f5698760c04e365",
+    "6376bb1bf12148f7641de2dda5b00d45",
+    "1c5f42a81c18bdc3e549b7a5c254bfd8",
+    "f484536ee983b8aed58e4fa3448a7dd5",
+    "97388cdf9714b91392be874395fdbf9e",
+    "e38ab6629dbfd05f17c4c15b07be7751",
+    "d723eda29de006775e13070d6b86f616"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -462,7 +477,7 @@
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T12:20:02.566982+00:00"
+      "last_updated": "2026-12-31T14:23:06.800232+00:00"
     },
     "storm_eric_uk": {
       "priority": 3,
