@@ -254,8 +254,29 @@
     "7f0efe0eec8600c4b6405cf7153bc141",
     "bfae8bee5aabf82cc5742322ba9c5eae",
     "2fcf54bba0845c3c84b0c403410a3b50",
-    "86f06427bf52625e72a55f66c45414de"
+    "86f06427bf52625e72a55f66c45414de",
+    "67f010bfcf62a0d7ad0239002cacd033",
+    "feb4cf998607da82433574d0e71d1158",
+    "c93d295fab90d1626e0babf429e82221",
+    "9114af887bf504e456df725e374a5125",
+    "1870a817dae9cd87f94e5a07fa93633e",
+    "b77019364aa3472fd60cd6a0c7bb359a",
+    "14f12a2788e802c2efddc7942cdc4e70",
+    "68452271db71ed5c70da249d58f1c86c"
   ],
-  "incidents": {},
+  "incidents": {
+    "severe_winter_weather_nw": {
+      "priority": 2,
+      "title": "Yellow warning of snow, ice affecting North West England",
+      "summary": "Met Office issued a yellow warning for snow and ice affecting Greater Manchester, Lancashire, Cumbria, and Blackburn with Darwen.",
+      "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-31&id=292a109e-74dd-422a-ba63-0466c6c92787&referrer=rss",
+      "sources": [
+        "UK Met Office"
+      ],
+      "sent_count": 0,
+      "digested": false,
+      "last_updated": "2026-12-31T00:16:01.077290+00:00"
+    }
+  },
   "last_digest_date": "2026-12-30"
 }
