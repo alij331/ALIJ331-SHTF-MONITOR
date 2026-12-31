@@ -322,7 +322,19 @@
     "a6f3633f3e4f7de0eb497f6daba105be",
     "28b8e70722595fb556166b31116405ac",
     "f39ef59d2c2763626c43bc10a794dc12",
-    "8da6443186ab0a48f3c4dc91fc7bc419"
+    "8da6443186ab0a48f3c4dc91fc7bc419",
+    "201aef89c19bbdb0d8d13dad9006b3ed",
+    "042a611f0f913eb68cf77d699736dd27",
+    "f1eb42176473336786fadf3a16acdf68",
+    "bda6f44086e544827902477ed4ff4fbb",
+    "a31dc6dec90f9e43f57efabb00a24a06",
+    "5e0a22fecbc70a7ccd152523865a1bcb",
+    "f9341a15531a8e5bff94e5696d51ecf6",
+    "a6e1b729a17094a8fc1ae38c27eb1311",
+    "4b1383eb4ddc27b4a556078b58b135f7",
+    "9a714d75c787416a76bbab60e9a998d4",
+    "023444c5eca5c97785a8870a9d392a25",
+    "5a9a3557df587d27678f7eda2ceb0a63"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -347,7 +359,7 @@
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T05:11:19.298047+00:00"
+      "last_updated": "2026-12-31T08:20:18.570851+00:00"
     },
     "storm_eric_uk": {
       "priority": 3,
