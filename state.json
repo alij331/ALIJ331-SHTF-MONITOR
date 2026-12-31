@@ -501,7 +501,13 @@
     "c57550af4f10945536caa0baba5e9d03",
     "5184151f800a8aace22853221f03d48f",
     "1a634931868b01ba4a70ef61e944594c",
-    "9f84d3c4b6b6e1d39a05cb1fc23b2fa2"
+    "9f84d3c4b6b6e1d39a05cb1fc23b2fa2",
+    "53164dc4dd32605c97f50815a0dd7eaf",
+    "1edfd8262f6239fcfbd40c31b9892c5b",
+    "ca87051e96e9528c024f270014ca7dc3",
+    "3c39ddf623bc5e37af6e48cb4d4544c0",
+    "10aa7ba3def387bc13054ffb1d7e7bcf",
+    "e41d9a91c46f4eb406f8425291a7d0c6"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -514,7 +520,7 @@
         "Unknown Source"
       ],
       "sent_count": 0,
-      "digested": false,
+      "digested": true,
       "last_updated": "2026-12-31T15:16:44.532998+00:00"
     },
     "oil_gas_fuel_supplies_disruption": {
@@ -555,5 +561,5 @@
       "last_updated": "2026-12-31T15:16:44.532998+00:00"
     }
   },
-  "last_digest_date": "2026-12-30"
+  "last_digest_date": "2026-12-31"
 }
