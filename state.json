@@ -391,7 +391,28 @@
     "44b92219245141c702bd9d1c0bee3044",
     "e90fe1b1a4118b807b2f85becd510b85",
     "344fc589351ed2c1602c731fad9c345b",
-    "5c44cecfec1dec7b2383e7effb721395"
+    "5c44cecfec1dec7b2383e7effb721395",
+    "682b2702e26494dcda0b76a37f4c4c2c",
+    "d25fb0435f22bdec2ee5b25d85fc0a49",
+    "6c9e1c85c8c9895b8f426b2787205e5c",
+    "e38445440c32a7ce9a9a1340e036a1d3",
+    "4039737791b188e3dafb10fc5d523435",
+    "6773bb899628ffa75a4d1a17c4503759",
+    "64cbec720e5d7912ab3340b2b5a563c6",
+    "e64b40a95377e25017c1c4db2a97c5a8",
+    "01070fc49ad9d3b46c2f898c777409c2",
+    "e8d8c3a6c5892865295c8256dab3119f",
+    "2fbcffe9ad7c2b1582292a880ec0de3b",
+    "29474f1e0ab28e5e46099da828bcb8be",
+    "2e4c5b0ae2ab134e512bc76748e10b2c",
+    "ec845edee09a16ead4955ada521dc8d4",
+    "a2c97cb18d957e2651355a38d8f0c4bc",
+    "9cc8fc97cd00af1e5a968a216f191134",
+    "3b705a3c008b7995959aa14f37261170",
+    "1a35c158b5b01c4568e7e4122b3492fd",
+    "0a0e5d00ed31aee8d578d3fac559ab45",
+    "96300f67975e847a841b1436c734fd83",
+    "dc31f05540955c3514a8d65c6c46f704"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -404,7 +425,7 @@
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T00:16:01.077290+00:00"
+      "last_updated": "2026-12-31T12:20:02.566982+00:00"
     },
     "oil_gas_fuel_supplies_disruption": {
       "priority": 2,
@@ -416,7 +437,7 @@
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T08:20:18.570851+00:00"
+      "last_updated": "2026-12-31T12:20:02.566982+00:00"
     },
     "storm_eric_uk": {
       "priority": 3,
