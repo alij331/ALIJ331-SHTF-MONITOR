@@ -414,7 +414,14 @@
     "96300f67975e847a841b1436c734fd83",
     "dc31f05540955c3514a8d65c6c46f704",
     "c22bc8526ef85ce2ea449dd049204976",
-    "45f2eb834210e4bdced3a0076a6d9f27"
+    "45f2eb834210e4bdced3a0076a6d9f27",
+    "9dc8853c84ecae478856b9e1d2b4f2f4",
+    "3f31e02d5eff7dc2caf98a406f39d629",
+    "b15c852293c1856d1e9fd40bf0bfc1ed",
+    "5d9427b30345e95db1cbeb9672752046",
+    "ed46b1f967ba5440ddd27bc189ed516b",
+    "c01c04d64fd6f823ce6d86ae812b3a6a",
+    "66e73f0663181738f720c4cf6528475f"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -447,11 +454,12 @@
       "summary": "Weather warnings and a cold health alert are in force for England as Storm Eric approaches. The system is forecast to bring winds exceeding 80mph alongside snow on New Year's Day.",
       "url": "https://news.sky.com/story/uk-weather-yellow-warnings-in-force-as-storm-eric-heads-to-the-uk-13628816",
       "sources": [
-        "Sky News (UK)"
+        "Sky News (UK)",
+        "BBC News (UK)"
       ],
-      "sent_count": 0,
+      "sent_count": 1,
       "digested": false,
-      "last_updated": "2026-12-31T06:04:29.698634+00:00"
+      "last_updated": "2026-12-31T12:47:38.808107+00:00"
     }
   },
   "last_digest_date": "2026-12-30"
