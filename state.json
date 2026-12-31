@@ -266,7 +266,13 @@
     "dc6486143e87a01d545e7871d556e4d7",
     "2d0be99cc250bff7931dd97331107c92",
     "cded6c33443664f5363c3be132e7e9b9",
-    "7686128dc82a14097f0f1c910cfe3e01"
+    "7686128dc82a14097f0f1c910cfe3e01",
+    "21c4011428f6639578f13003c7e542e3",
+    "e34b9dccbe101e4f00d9f7b212f7d036",
+    "65b263cdca769d67c647052faa60bc76",
+    "425474efb5c7706446c2752bbec9dfaf",
+    "3736e41764d5402b991d99432e67138b",
+    "2d68a77324703bf5ce0c48c3e0ede8f2"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -280,6 +286,18 @@
       "sent_count": 0,
       "digested": false,
       "last_updated": "2026-12-31T00:16:01.077290+00:00"
+    },
+    "oil_gas_fuel_supplies_disruption": {
+      "priority": 2,
+      "title": "Oil prices rise after Houthi strikes",
+      "summary": "Oil prices rose more than 2% following fresh Houthi strikes on Riyadh, posing potential risks to UK fuel supply costs and stability.",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "sources": [
+        "Reuters (UK)"
+      ],
+      "sent_count": 0,
+      "digested": false,
+      "last_updated": "2026-12-31T02:20:34.566214+00:00"
     }
   },
   "last_digest_date": "2026-12-30"
