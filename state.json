@@ -288,7 +288,12 @@
     "3ac7b626b6cd80785e8cfc397bb5ed67",
     "10720afaa4768835ad7e2956941410b0",
     "f95ea0d0ae48711f20da60ab517f2c43",
-    "a82038cd8a31dc7cd5c0e1a65d5d55fc"
+    "a82038cd8a31dc7cd5c0e1a65d5d55fc",
+    "80b69d103b7c5818423b329bfc4da8dc",
+    "0ab87c1c4999df04328905658f7e2d4a",
+    "79e445bf131ad1870f43b8d8aac52406",
+    "1d0f4b53bd0b0a88f20c0a659a78c613",
+    "42758abd7a887de31906accae4099820"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -313,7 +318,7 @@
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T02:20:34.566214+00:00"
+      "last_updated": "2026-12-31T05:11:19.298047+00:00"
     }
   },
   "last_digest_date": "2026-12-30"
