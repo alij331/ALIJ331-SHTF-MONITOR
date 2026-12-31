@@ -452,7 +452,25 @@
     "f484536ee983b8aed58e4fa3448a7dd5",
     "97388cdf9714b91392be874395fdbf9e",
     "e38ab6629dbfd05f17c4c15b07be7751",
-    "d723eda29de006775e13070d6b86f616"
+    "d723eda29de006775e13070d6b86f616",
+    "2650a916df2671a4e550e1841e8789ca",
+    "3c1bcdf416ec55b3bda10dbe3a39f6b1",
+    "0759d7f899e9fdc09bcc8b69ddec80c6",
+    "c817351d98da12876835d7c62d465ee9",
+    "679e4e9d877d051bb1ff6fbb9b3e2868",
+    "62cacc6afc4947adf7dce18ba70b2abe",
+    "522805f95805cbeafac745e7d3caee5f",
+    "7a8d983fd8083a37fcb65349167d558d",
+    "027b8cae0fa68c0712bd3af6791b8625",
+    "8d7f461cbae2c6be2081a9d0e193db5d",
+    "d897fbdd5f517bb3715324588d5561cc",
+    "32d67067b06841a4cef075e62ec10165",
+    "5b4d667b9986fccf1c01e4c2fe6d55e4",
+    "1c1ea4e5fd63be81d7aadff6d4209389",
+    "a0ef060a9b0ec3d346aa6dc28ac8143b",
+    "deb8ec438dea69b91596d76aa7987776",
+    "ab9ce9a7ccbcbd8e3f745b7bec1f04cd",
+    "42db3f8304786c8903362f15e629a9f7"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -461,11 +479,12 @@
       "summary": "Met Office issued a yellow warning for snow and ice affecting Greater Manchester, Lancashire, Cumbria, and Blackburn with Darwen.",
       "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-31&id=292a109e-74dd-422a-ba63-0466c6c92787&referrer=rss",
       "sources": [
-        "UK Met Office"
+        "UK Met Office",
+        "Unknown Source"
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T12:20:02.566982+00:00"
+      "last_updated": "2026-12-31T15:16:44.532998+00:00"
     },
     "oil_gas_fuel_supplies_disruption": {
       "priority": 2,
@@ -491,6 +510,18 @@
       "sent_count": 1,
       "digested": false,
       "last_updated": "2026-12-31T12:47:38.808107+00:00"
+    },
+    "water_infrastructure_failure_staffordshire": {
+      "priority": 4,
+      "title": "Boater stranded for months after canal breach",
+      "summary": "Swanley Bridge Marina reports passing trade has almost dried up following a local canal breach.",
+      "url": "https://www.bbc.co.uk/news/articles/cm899ye94118o?at_medium=RSS&at_campaign=rss",
+      "sources": [
+        "Unknown Source"
+      ],
+      "sent_count": 0,
+      "digested": false,
+      "last_updated": "2026-12-31T15:16:44.532998+00:00"
     }
   },
   "last_digest_date": "2026-12-30"
