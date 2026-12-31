@@ -123,8 +123,9 @@ NEW ARTICLES:
 Rules:
 1. Ignore routine news, politics, opinion pieces, sensationalism, or events unrelated to the table above or outside UK / Staffordshire / Cheshire / Manchester impact (global events only qualify if they match a scenario with UK/global impact, e.g., nuclear war, pandemic, fuel blockade, solar storm).
 2. Only include an item if it represents a CREDIBLE, real-world occurrence or official warning matching one of the scenarios.
-3. Return a JSON array of objects (empty array [] if nothing matches). Each object must have:
-   - "incident_key": short lowercase slug (e.g. "uk_grid_collapse", "river_trent_flooding"). Reuse an existing key if it's the same event.
+3. Merging rule: If a new article refers to the same underlying event OR a closely related warning occurring in the same region and timeframe (for example, a UK Met Office snow/ice warning overlapping with a named storm/wind warning in the same weather system), REUSE the existing `incident_key` from the active incidents list above and apply the highest applicable priority.
+4. Return a JSON array of objects (empty array [] if nothing matches). Each object must have:
+   - "incident_key": short lowercase slug (e.g. "uk_grid_collapse", "river_trent_flooding"). Reuse an existing key if it's the same or overlapping event.
    - "priority": integer 1-5 matching the exact priority in the table above.
    - "source_name": exact source name string from the article.
    - "title": concise alert headline (max 65 chars).
@@ -195,11 +196,12 @@ def maybe_send_daily_digest(state):
     if now_uk.hour < 18 or state.get("last_digest_date") == today_str:
         return
 
+    # Collect Priority 1 & 2 incidents confirmed by >= 2 independent sources not yet digested
     eligible = [
         (k, v)
         for k, v in state["incidents"].items()
         if v["priority"] in (1, 2)
-        and len(v["sources"]) >= 3
+        and len(v["sources"]) >= 2
         and not v.get("digested", False)
     ]
 
@@ -230,7 +232,7 @@ def maybe_send_daily_digest(state):
         for _, inc in eligible:
             inc["digested"] = True
     else:
-        print("Daily Digest check: No P1/P2 items reached 3 independent sources today.")
+        print("Daily Digest check: No P1/P2 items reached 2 independent sources today.")
 
     state["last_digest_date"] = today_str
 
@@ -378,7 +380,8 @@ def main():
                         print(f"     SENT P4 (2/2): {inc['title']}")
 
                 elif inc["priority"] == 3:
-                    if sent == 0 and src_count >= 3:
+                    # 1 alert only on 2 independent sources
+                    if sent == 0 and src_count >= 2:
                         send_ntfy(
                             title=f"[P3] {inc['title']}",
                             body=f"{inc['summary']}\n\n*Confirmed by:* {', '.join(inc['sources'])}\n{inc['url']}",
