@@ -704,7 +704,9 @@
     "043ea03b8333fdae4418a12c0e9efbdd",
     "c37d0727a4759ab1b425fafa4ee98ac2",
     "d855dbfed4609d33f0a2cc3653091eac",
-    "119bc14a575c3fd1fcddb8949688f308"
+    "119bc14a575c3fd1fcddb8949688f308",
+    "514b4f22b4706d9fe56a36f68548e487",
+    "328264b50621b5b04f2012cd5985a22e"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -730,7 +732,7 @@
         "BBC News (World)"
       ],
       "sent_count": 0,
-      "digested": false,
+      "digested": true,
       "last_updated": "2027-01-01T04:32:17.184223+00:00"
     },
     "storm_eric_uk": {
@@ -772,5 +774,5 @@
       "last_updated": "2027-01-01T16:24:10.229309+00:00"
     }
   },
-  "last_digest_date": "2026-12-31"
+  "last_digest_date": "2027-01-01"
 }
