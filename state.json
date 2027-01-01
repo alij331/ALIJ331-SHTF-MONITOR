@@ -688,7 +688,16 @@
     "66917609d71f4a45a7512212d3c901a6",
     "c585c67c2db5862bb47cce38d0eed86f",
     "062438772897f8b9858eef357ab13255",
-    "0b6a2b302ce2a5971819f636c041a67e"
+    "0b6a2b302ce2a5971819f636c041a67e",
+    "12d959fe7d38a76e88aec6847a9a0692",
+    "9377ba74a4436fd0244385e9b8993b94",
+    "f8c2ac206fd3c626366a41ea82e4e0f9",
+    "9d308ce9ec418404e3f710b4baabe192",
+    "28626f7212886e0fe7e53cde012aa94b",
+    "f8dbca8fe0ebc4c589a1336d25bcfa82",
+    "9bed6d820d4622e56725dbd43a46b00c",
+    "d28b4ba9e7c8ed25695963c704ccb3a6",
+    "cc518c26c14a4248e8a3d70b41186f6e"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -742,6 +751,18 @@
       "sent_count": 0,
       "digested": false,
       "last_updated": "2026-12-31T15:16:44.532998+00:00"
+    },
+    "stockport_assault_investigation": {
+      "priority": 4,
+      "title": "Man arrested over attempted rape in Stockport",
+      "summary": "A man in his 30s is being questioned by detectives regarding an attempted rape of a 14-year-old girl in Stockport.",
+      "url": "https://www.bbc.co.uk/news/articles/cqdjj9d17wnlo?at_medium=RSS&at_campaign=rss",
+      "sources": [
+        "BBC News (Manchester)"
+      ],
+      "sent_count": 0,
+      "digested": false,
+      "last_updated": "2027-01-01T16:24:10.229309+00:00"
     }
   },
   "last_digest_date": "2026-12-31"
