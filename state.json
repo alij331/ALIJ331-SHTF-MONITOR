@@ -583,7 +583,15 @@
     "e04a803b417259d545f65836ca129178",
     "f6f44864f5f4feeaf6a988a432411dbe",
     "8052cda9d656a5d4230128e9af9763e0",
-    "98f8566a5e77d4a5d7719b8161ad66cf"
+    "98f8566a5e77d4a5d7719b8161ad66cf",
+    "d429f498538eba7c1285b70cb3b8633e",
+    "1a20d4f232161b8bd0f2a8d374bca8b2",
+    "797c7f5f299db4fe3990ef763658d607",
+    "1f73797fa036ee3ac0db7eb31a8c10ae",
+    "d2f143237ca159bbbecfa36736037095",
+    "29eba989b27cbc24812eefcac922339a",
+    "9d042f1830ec5d49160e2f9454937f95",
+    "8979699483c1fa477256095865e2aed9"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -619,11 +627,12 @@
       "url": "https://news.sky.com/story/uk-weather-yellow-warnings-in-force-as-storm-eric-heads-to-the-uk-13628816",
       "sources": [
         "Sky News (UK)",
-        "BBC News (UK)"
+        "BBC News (UK)",
+        "Unknown Source"
       ],
       "sent_count": 1,
       "digested": false,
-      "last_updated": "2026-12-31T12:47:38.808107+00:00"
+      "last_updated": "2027-01-01T03:29:49.810026+00:00"
     },
     "water_infrastructure_failure_staffordshire": {
       "priority": 4,
