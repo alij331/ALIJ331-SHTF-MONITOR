@@ -83,6 +83,25 @@ SCENARIOS = """
 """
 
 
+def normalize_publisher(source_name):
+    """Collapse regional/topic sub-feeds into their parent publisher for source counting."""
+    s = (source_name or "Unknown Source").strip()
+    if s.startswith("BBC News"):
+        return "BBC News"
+    if s.startswith("Sky News"):
+        return "Sky News"
+    if s.startswith("Reuters"):
+        return "Reuters"
+    return s
+
+
+def base_url(url):
+    """Strip query parameters (like ?at_medium=RSS) so identical articles match across feeds."""
+    if not url:
+        return ""
+    return url.split("?", 1)[0].split("#", 1)[0].rstrip("/")
+
+
 def load_state():
     if os.path.exists(MEMORY_FILE):
         with open(MEMORY_FILE, "r", encoding="utf-8") as f:
@@ -121,10 +140,11 @@ NEW ARTICLES:
 {json.dumps(articles, indent=2)}
 
 Rules:
-1. Ignore routine news, politics, opinion pieces, sensationalism, or events unrelated to the table above or outside UK / Staffordshire / Cheshire / Manchester impact (global events only qualify if they match a scenario with UK/global impact, e.g., nuclear war, pandemic, fuel blockade, solar storm).
-2. Only include an item if it represents a CREDIBLE, real-world occurrence or official warning matching one of the scenarios.
-3. Merging rule: If a new article refers to the same underlying event OR a closely related warning occurring in the same region and timeframe (for example, a UK Met Office snow/ice warning overlapping with a named storm/wind warning in the same weather system), REUSE the existing `incident_key` from the active incidents list above and apply the highest applicable priority.
-4. Return a JSON array of objects (empty array [] if nothing matches). Each object must have:
+1. STRICTLY IGNORE routine news, politics, opinion pieces, sensationalism, AND isolated crimes (including violent assaults, sexual offences, murders, stabbings, robberies, arrests, or court cases—even if they happen in Staffordshire, Cheshire, or Manchester). Only match mass-casualty, terrorism, infrastructure, supply-chain, severe weather, or systemic crisis events from the table above.
+2. Ignore events outside UK / Staffordshire / Cheshire / Manchester impact (global events only qualify if they match a scenario with UK/global impact, e.g., nuclear war, pandemic, fuel blockade, solar storm).
+3. Only include an item if it represents a CREDIBLE, real-world occurrence or official warning matching one of the scenarios.
+4. Merging rule: If a new article refers to the same underlying event OR a closely related warning occurring in the same region and timeframe (for example, a UK Met Office snow/ice warning overlapping with a named storm/wind warning in the same weather system), REUSE the existing `incident_key` from the active incidents list above and apply the highest applicable priority.
+5. Return a JSON array of objects (empty array [] if nothing matches). Each object must have:
    - "incident_key": short lowercase slug (e.g. "uk_grid_collapse", "river_trent_flooding"). Reuse an existing key if it's the same or overlapping event.
    - "priority": integer 1-5 matching the exact priority in the table above.
    - "source_name": exact source name string from the article.
@@ -196,12 +216,12 @@ def maybe_send_daily_digest(state):
     if now_uk.hour < 18 or state.get("last_digest_date") == today_str:
         return
 
-    # Collect Priority 1 & 2 incidents confirmed by >= 2 independent sources not yet digested
+    # Collect Priority 1 & 2 incidents confirmed by >= 2 independent publishers not yet digested
     eligible = [
         (k, v)
         for k, v in state["incidents"].items()
         if v["priority"] in (1, 2)
-        and len(v["sources"]) >= 2
+        and len({normalize_publisher(s) for s in v.get("sources", [])}) >= 2
         and not v.get("digested", False)
     ]
 
@@ -232,7 +252,7 @@ def maybe_send_daily_digest(state):
         for _, inc in eligible:
             inc["digested"] = True
     else:
-        print("Daily Digest check: No P1/P2 items reached 2 independent sources today.")
+        print("Daily Digest check: No P1/P2 items reached 2 independent publishers today.")
 
     state["last_digest_date"] = today_str
 
@@ -317,29 +337,40 @@ def main():
                         "summary": summary,
                         "url": url,
                         "sources": [],
+                        "article_urls": [],
                         "sent_count": 0,
                         "digested": False,
                         "last_updated": now_iso,
                     }
 
                 inc = state["incidents"][key]
+                inc.setdefault("article_urls", [])
                 inc["last_updated"] = now_iso
                 if prio > inc["priority"]:
                     inc["priority"] = prio
 
-                if src not in inc["sources"]:
-                    inc["sources"].append(src)
+                pub = normalize_publisher(src)
+                clean_url = base_url(url)
 
-                src_count = len(inc["sources"])
+                # Only count if both the parent publisher AND the base article URL are new
+                existing_pubs = {normalize_publisher(s) for s in inc["sources"]}
+                if clean_url and clean_url in inc["article_urls"]:
+                    print(f"  - Duplicate article URL ignored for {key}: {clean_url}")
+                elif pub not in existing_pubs:
+                    inc["sources"].append(pub)
+                    if clean_url:
+                        inc["article_urls"].append(clean_url)
+
+                src_count = len({normalize_publisher(s) for s in inc["sources"]})
                 sent = inc["sent_count"]
 
-                print(f"  -> [P{inc['priority']}] {inc['title']} | key={key} | sources={src_count} ({', '.join(inc['sources'])}) | alerts_sent={sent}")
+                print(f"  -> [P{inc['priority']}] {inc['title']} | key={key} | independent_publishers={src_count} ({', '.join(inc['sources'])}) | alerts_sent={sent}")
 
                 if inc["priority"] == 5:
                     if sent == 0 and src_count >= 1:
                         send_ntfy(
                             title=f"[URGENT P5] {inc['title']}",
-                            body=f"{inc['summary']}\n\n*Source:* {src}\n{inc['url']}",
+                            body=f"{inc['summary']}\n\n*Source:* {pub}\n{inc['url']}",
                             priority=5,
                             tags="rotating_light,warning",
                             click_url=inc["url"],
@@ -380,7 +411,7 @@ def main():
                         print(f"     SENT P4 (2/2): {inc['title']}")
 
                 elif inc["priority"] == 3:
-                    # 1 alert only on 2 independent sources
+                    # 1 alert only on 2 independent publishers
                     if sent == 0 and src_count >= 2:
                         send_ntfy(
                             title=f"[P3] {inc['title']}",
