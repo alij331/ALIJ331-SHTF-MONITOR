@@ -575,7 +575,12 @@
     "4f3a701e11afc1086fb58927b1145902",
     "b28125b3c708f5ec1fc6577b1c9e681a",
     "4fe115e2c262663b6682316af6fed43f",
-    "2cafb17688781940e3b49c94815521b2"
+    "2cafb17688781940e3b49c94815521b2",
+    "8b1862f658c6541e4a1c42e4c20cb408",
+    "ac64b345feea0265843d10a86a5b1485",
+    "f313a222fe57b6afafabcec89c883fd5",
+    "972899a78e226c84669107aaa7e7e1b6",
+    "e04a803b417259d545f65836ca129178"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -597,11 +602,12 @@
       "summary": "Oil prices rose more than 2% following fresh Houthi strikes on Riyadh, posing potential risks to UK fuel supply costs and stability.",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
       "sources": [
-        "Reuters (UK)"
+        "Reuters (UK)",
+        "BBC News (World)"
       ],
       "sent_count": 0,
       "digested": false,
-      "last_updated": "2026-12-31T14:23:06.800232+00:00"
+      "last_updated": "2027-01-01T01:40:42.870701+00:00"
     },
     "storm_eric_uk": {
       "priority": 3,
