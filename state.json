@@ -716,7 +716,11 @@
     "3584730832c6195b1a50d150c141df88",
     "6ca019ac87ae3aad7b886f67c97e9d73",
     "e9cfbf0f248a37bf76de8c634e4a89f3",
-    "dde3ec16240b71400a159a37e297a775"
+    "dde3ec16240b71400a159a37e297a775",
+    "435cee22d9261a241c080c587ef2e2c0",
+    "dfbd67002ad269fc5306fa15c9ef60d2",
+    "33f8f379d63f282eb4f672e3d5ed019b",
+    "bcac0eff445dab49abff4b98bd729032"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -777,11 +781,12 @@
       "summary": "A man in his 30s is being questioned by detectives regarding an attempted rape of a 14-year-old girl in Stockport.",
       "url": "https://www.bbc.co.uk/news/articles/cqdjj9d17wnlo?at_medium=RSS&at_campaign=rss",
       "sources": [
-        "BBC News (Manchester)"
+        "BBC News (Manchester)",
+        "BBC News (UK)"
       ],
-      "sent_count": 0,
+      "sent_count": 1,
       "digested": false,
-      "last_updated": "2027-01-01T16:24:10.229309+00:00"
+      "last_updated": "2027-01-01T19:54:21.959781+00:00"
     }
   },
   "last_digest_date": "2027-01-01"
