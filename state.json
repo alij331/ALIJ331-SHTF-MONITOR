@@ -863,7 +863,14 @@
     "777388b42c96c451381f4a3d01f9da7b",
     "1ea17e11cd2408a9bcf31a0fa3bf24fb",
     "38bb4a8cc5914af3ff55367726e852af",
-    "b51a742d0f6de03ef59e9f7188071aa2"
+    "b51a742d0f6de03ef59e9f7188071aa2",
+    "8bb90dc34d2d86f49c7aa65b924aba47",
+    "a55bb253930c697b15d7ab8866926872",
+    "5aa9bd9d5e7887592d7b30ae31bb749d",
+    "48aa618df7998208d594d09e7907fdef",
+    "5ffdb0ce6dcb75ba151e531fc82ede3e",
+    "ddd547606c71b20628492a6a1c9fa029",
+    "887d360801dff2c8cf57f9910b03ce15"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -915,18 +922,6 @@
       "sent_count": 1,
       "digested": false,
       "last_updated": "2027-01-01T17:07:38.987182+00:00"
-    },
-    "water_infrastructure_failure_staffordshire": {
-      "priority": 4,
-      "title": "Boater stranded for months after canal breach",
-      "summary": "Swanley Bridge Marina reports passing trade has almost dried up following a local canal breach.",
-      "url": "https://www.bbc.co.uk/news/articles/cm899ye94118o?at_medium=RSS&at_campaign=rss",
-      "sources": [
-        "Unknown Source"
-      ],
-      "sent_count": 0,
-      "digested": false,
-      "last_updated": "2026-12-31T15:16:44.532998+00:00"
     },
     "stockport_assault_investigation": {
       "priority": 4,
