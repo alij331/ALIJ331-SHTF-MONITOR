@@ -842,7 +842,13 @@
     "9a0540a891cbbc602e535fafe675abec",
     "95899f8318de708e8d4d3c47c4e8b81a",
     "9c5e13eb967f0b6ce96d9812e60d1c1f",
-    "f83a833ce58704bc1e6a6360a5737e48"
+    "f83a833ce58704bc1e6a6360a5737e48",
+    "1d7d91ec371a086c951282b4d9ab2ca9",
+    "e3d7c637bebfb4e973c3e58406b76f22",
+    "8c8750e67a36f821387106c5edf86df4",
+    "a4adf87eb185a0ed807033332aa0a9f2",
+    "439893f0a03114fa1f496372cf942ed4",
+    "ed3475fab1b6f318bac65550becd47f3"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -853,13 +859,15 @@
       "sources": [
         "UK Met Office",
         "Unknown Source",
-        "Sky News"
+        "Sky News",
+        "BBC News"
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T11:35:35.541022+00:00",
+      "last_updated": "2027-01-02T12:57:28.864960+00:00",
       "article_urls": [
-        "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266"
+        "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266",
+        "https://www.bbc.co.uk/weather/articles/cmgqq3kwnpp2o"
       ]
     },
     "oil_gas_fuel_supplies_disruption": {
@@ -874,7 +882,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T11:35:35.541022+00:00",
+      "last_updated": "2027-01-02T12:57:28.864960+00:00",
       "article_urls": [
         "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0"
       ]
