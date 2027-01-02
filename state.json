@@ -800,7 +800,16 @@
     "822375ce5f1207a29a46d0db6c817e81",
     "4b5e6e4145e5e6a6e82fd9837940b83c",
     "d7cc22d03a64b6e4bb4085f211423ff5",
-    "61c23d643e72bd313de115f1a0b98e93"
+    "61c23d643e72bd313de115f1a0b98e93",
+    "222eb33655d26ae73241fe5c6b53c435",
+    "611f77f1bd311158bb7c519bc273bb11",
+    "5443e46716215d1f4053974747e263bd",
+    "50cf3dc3ad9f82394d8392e4accda094",
+    "3ac613097d93cd48fe26b3a77ac400ec",
+    "cbd0effb84d1e47b1bd0e47fc76d83f4",
+    "c4d2a8b3ad9aed74146f613ac87c9a21",
+    "6b96cf0d4da74386539a0c42f6768124",
+    "50f96a4bb02194ccd4818a729f31b164"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -827,12 +836,15 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
       "sources": [
         "Reuters (UK)",
-        "BBC News (World)"
+        "BBC News (World)",
+        "Unknown Source"
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T07:40:42.180383+00:00",
-      "article_urls": []
+      "last_updated": "2027-01-02T09:14:01.781181+00:00",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0"
+      ]
     },
     "storm_eric_uk": {
       "priority": 3,
