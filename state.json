@@ -769,7 +769,9 @@
     "a00611d300df585f15f0c68e0d7db146",
     "ed2506368131feaf6039340d1a6cf8ff",
     "e93f81a98e4fb0352ef025a2dfa92b17",
-    "d10ae9e1afcd98f34c3e596d694be450"
+    "d10ae9e1afcd98f34c3e596d694be450",
+    "215129b6d1460658c6d3f4907c6c4799",
+    "b41efaf43dd6f1f6903bc1ceb590eb27"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -779,11 +781,15 @@
       "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-31&id=292a109e-74dd-422a-ba63-0466c6c92787&referrer=rss",
       "sources": [
         "UK Met Office",
-        "Unknown Source"
+        "Unknown Source",
+        "Sky News"
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-01T15:31:01.662205+00:00"
+      "last_updated": "2027-01-02T04:25:04.169987+00:00",
+      "article_urls": [
+        "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266"
+      ]
     },
     "oil_gas_fuel_supplies_disruption": {
       "priority": 2,
