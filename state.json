@@ -788,7 +788,17 @@
     "743f11931a88a7021965da2725824385",
     "759bc54e2e580cb6ffdcf32f08bbda7f",
     "93262b8d0c8fe74043cfda394403d781",
-    "7ffb843feab969b6899376ad838aaa5e"
+    "7ffb843feab969b6899376ad838aaa5e",
+    "b05805500da62162b6086a7413019d7c",
+    "ab3a06b990fcbb25eb59ecfdf56e535d",
+    "dc00e2290459fea79a16eece3a893f27",
+    "28d93e1d8cf4dbe6636c996dd607b627",
+    "71d62fee194424f96fb83d036ef08501",
+    "0d90fc8beca0948b4155c1341fe7f0f2",
+    "3eb396e940d4c1e3489ceea3e3ad442a",
+    "1217c3fed5da2d45681740441522991f",
+    "822375ce5f1207a29a46d0db6c817e81",
+    "4b5e6e4145e5e6a6e82fd9837940b83c"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -819,7 +829,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T06:49:56.761771+00:00",
+      "last_updated": "2027-01-02T07:40:42.180383+00:00",
       "article_urls": []
     },
     "storm_eric_uk": {
@@ -859,7 +869,8 @@
       ],
       "sent_count": 1,
       "digested": false,
-      "last_updated": "2027-01-01T19:54:21.959781+00:00"
+      "last_updated": "2027-01-02T07:40:42.180383+00:00",
+      "article_urls": []
     }
   },
   "last_digest_date": "2027-01-01"
