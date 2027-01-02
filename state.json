@@ -848,7 +848,9 @@
     "8c8750e67a36f821387106c5edf86df4",
     "a4adf87eb185a0ed807033332aa0a9f2",
     "439893f0a03114fa1f496372cf942ed4",
-    "ed3475fab1b6f318bac65550becd47f3"
+    "ed3475fab1b6f318bac65550becd47f3",
+    "a9b4eda971bfbb305ec5822e87593138",
+    "57283b50cec17603389cf8a355785aeb"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -864,7 +866,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T12:57:28.864960+00:00",
+      "last_updated": "2027-01-02T13:41:21.263984+00:00",
       "article_urls": [
         "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266",
         "https://www.bbc.co.uk/weather/articles/cmgqq3kwnpp2o"
