@@ -822,7 +822,15 @@
     "3f48f419347cffd1fbd4722f47f2191d",
     "b0645d03dfc01728c8b116e8a65e1e00",
     "8aa1b184e62c91ead6e81cc43e18696c",
-    "6075225bdd4816176de40be0bcb5a5d1"
+    "6075225bdd4816176de40be0bcb5a5d1",
+    "fae9e78a89179c75e4a71871592ca86a",
+    "364d84c1a764f8bff144adea92999b23",
+    "22d8c30307969baebf1196a393f61b24",
+    "46675a582f739630ed54e7d5ed7b6317",
+    "7d2f2e365e5732fc51bb9ae36cb4dcd9",
+    "1cfffeba8b9d06530c7232c179466a97",
+    "ba3e7dfcde79363402cb56009cd10721",
+    "ed7bab6049c92bcd2f0cd2bed413343a"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -837,7 +845,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T04:25:04.169987+00:00",
+      "last_updated": "2027-01-02T11:01:06.517376+00:00",
       "article_urls": [
         "https://news.sky.com/story/uk-weather-warnings-for-ice-in-force-and-temperatures-could-fall-to-10c-13629266"
       ]
@@ -854,7 +862,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-02T09:14:01.781181+00:00",
+      "last_updated": "2027-01-02T11:01:06.517376+00:00",
       "article_urls": [
         "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0"
       ]
