@@ -771,7 +771,11 @@
     "e93f81a98e4fb0352ef025a2dfa92b17",
     "d10ae9e1afcd98f34c3e596d694be450",
     "215129b6d1460658c6d3f4907c6c4799",
-    "b41efaf43dd6f1f6903bc1ceb590eb27"
+    "b41efaf43dd6f1f6903bc1ceb590eb27",
+    "364039f8fcc95848e55ae55fc7e83220",
+    "9a1876079dcc38dce889e8526eab0671",
+    "c2257edd97caa40821304da15380d84f",
+    "938c8379d8fbe281d5be3c5017b4fedb"
   ],
   "incidents": {
     "severe_winter_weather_nw": {
@@ -802,7 +806,7 @@
       ],
       "sent_count": 0,
       "digested": true,
-      "last_updated": "2027-01-01T23:36:13.015738+00:00",
+      "last_updated": "2027-01-02T05:15:59.181987+00:00",
       "article_urls": []
     },
     "storm_eric_uk": {
